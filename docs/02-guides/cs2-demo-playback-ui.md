@@ -17,15 +17,16 @@ The UI is made of:
 - A **playback bar** at the bottom of the screen with the controls, a match timeline and a round timeline. Each
   timeline can be hidden from the [settings menu](#settings-menu).
 - A **pressed keys overlay** showing the keyboard and mouse buttons pressed by the spectated player.
+- A **speed overlay** showing the speed of the spectated player, with an optional graph of the last seconds.
 - A **voice indicator overlay** showing who is talking.
 
 Hovering a control shows a tooltip explaining what it does, and all of them can be
 [moved and resized](#moving-and-resizing).
 
 :::note
-The timelines, the rounds list and the kill, highlight and lowlight navigation require the demo to have been
-[analyzed](/docs/guides/demos-analysis) with CS:DM. The other controls (pause, frame stepping, skip, speed, loop,
-go to a time, players, cameras and voices) work with any demo.
+The timelines, the rounds list, the kills of the speed graph and the kill, highlight and lowlight navigation require
+the demo to have been [analyzed](/docs/guides/demos-analysis) with CS:DM. The other controls (pause, frame stepping,
+skip, speed, loop, go to a time, players, cameras and voices) work with any demo.
 :::
 
 ## Playback bar
@@ -138,6 +139,8 @@ defaults.
 | --------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | X-Ray                 | `spec_show_xray`                        | Shows the players through the walls.                                                                          |
 | Pressed keys          | `csdm_buttons_overlay`                  | Shows the [pressed keys overlay](#pressed-keys-overlay).                                                      |
+| Speed                 | `csdm_speed_overlay`                    | Shows the [speed overlay](#speed-overlay).                                                                    |
+| Speed graph           | `csdm_speed_overlay_graph`              | Adds the [speed graph](#speed-graph) to the speed overlay.                                                    |
 | Match timeline        | `csdm_match_timeline`                   | Shows the [match timeline](#match-timeline).                                                                  |
 | Round timeline        | `csdm_round_timeline`                   | Shows the [round timeline](#round-timeline).                                                                  |
 | Spectated player only | `csdm_round_timeline_spectated_only`    | Limits the round timeline and the highlights navigation to the spectated player.                              |
@@ -152,9 +155,28 @@ defaults.
 
 ![Pressed keys overlay](/img/documentation/guides/cs2-demo-playback-ui/buttons-overlay.png)
 
-Shows the keyboard and mouse buttons pressed by the spectated player (movement, jump, duck, mouse buttons…) and their current speed in units per second.
+Shows the keyboard and mouse buttons pressed by the spectated player (movement, jump, duck, mouse buttons…).
 
 Enable it from the **Pressed keys** setting or with `csdm_buttons_overlay 1`, and drag it to move it.
+
+## Speed overlay
+
+![Speed overlay](/img/documentation/guides/cs2-demo-playback-ui/speed-overlay.png)
+
+Shows the speed of the spectated player in units per second.
+
+Enable it from the **Speed** setting or with `csdm_speed_overlay 1`, and drag it to move it.
+
+### Speed graph
+
+![Speed graph](/img/documentation/guides/cs2-demo-playback-ui/speed-graph.png)
+
+The **Speed graph** setting, or `csdm_speed_overlay_graph 1`, adds a graph of the speed over the last 3 seconds to the
+overlay, to see how well the player stops before shooting:
+
+- The **dashed line** is the speed under which moving doesn't make the weapon the player holds less accurate, 73 u/s
+  with an AK-47 for example. It follows the weapon, and there is none with a knife or a grenade.
+- A **cross** marks each kill of the player, when the demo has been [analyzed](/docs/guides/demos-analysis) with CS:DM.
 
 ## Voice indicator
 
@@ -165,9 +187,9 @@ Shows the name of the players currently talking, in their team color. It's enabl
 
 ## Moving and resizing
 
-The playback bar, the pressed keys overlay and the voice indicator can be dragged with the mouse from any area that
-isn't a control, the bar also has a drag handle at its left. The **Size** and **Background opacity** settings apply to
-all of them.
+The playback bar, the pressed keys overlay, the speed overlay and the voice indicator can be dragged with the mouse
+from any area that isn't a control, the bar also has a drag handle at its left. The **Size** and **Background opacity**
+settings apply to all of them.
 
 The settings, the positions and the muted players are saved in the file `game/csgo/cfg/csdm_settings.json` of the CS2
 folder and restored on the next playback. Delete the file to put everything back to its defaults.

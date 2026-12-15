@@ -38,6 +38,7 @@ bind f "toggle csdm_follow_killer 0 1"
 // Panels
 bind F5 csdm_ui
 bind F8 "toggle csdm_buttons_overlay 0 1"
+bind F9 "toggle csdm_speed_overlay 0 1"
 
 // Kills, rounds, highlights and lowlights, up and right go forward
 bind RIGHTARROW csdm_demo_goto_next_kill
@@ -147,12 +148,15 @@ The panels are moved by dragging them with the mouse, or with the `csdm_*_pos` c
 | `csdm_round_timeline`                   | `1`        | Shows the timeline of the current round in the playback panel, 0 to hide it, 1 to show it.                                                             |
 | `csdm_round_timeline_spectated_only`    | `0`        | Limits the round timeline and the highlight navigation to the spectated player, 0 for everyone, 1 for them only.                                       |
 | `csdm_buttons_overlay`                  | `0`        | Draws the buttons pressed by the currently spectated player, 0 to hide it, 1 to show it.                                                               |
+| `csdm_speed_overlay`                    | `0`        | Draws the speed of the currently spectated player, 0 to hide it, 1 to show it.                                                                         |
+| `csdm_speed_overlay_graph`              | `0`        | Plots the speed of the spectated player over the last seconds in the speed overlay, 0 to hide the graph, 1 to show it.                                 |
 | `csdm_voice_indicator`                  | `1`        | Shows who is talking in the overlay, the panel can be moved by dragging it.                                                                            |
 | `csdm_playback_overlay_pos`             | `0.5 1`    | Position of the playback panel as fractions of the screen size, "x y" from 0 0 (top left) to 1 1 (bottom right). Dragging the panel updates it.        |
 | `csdm_buttons_overlay_pos`              | `0.98 0.5` | Position of the pressed buttons panel as fractions of the screen size, "x y" from 0 0 (top left) to 1 1 (bottom right). Dragging the panel updates it. |
+| `csdm_speed_overlay_pos`                | `0.5 0.85` | Position of the speed panel as fractions of the screen size, "x y" from 0 0 (top left) to 1 1 (bottom right). Dragging the panel updates it.           |
 | `csdm_voice_indicator_pos`              | `0.02 0.5` | Position of the voice indicator as fractions of the screen size, "x y" from 0 0 (top left) to 1 1 (bottom right). Dragging the panel updates it.       |
 | `csdm_overlay_scale`                    | `1`        | Size of the overlays on top of their scaling to the resolution, from 0.5 (half) to 2 (double).                                                         |
-| `csdm_overlay_background_opacity`       | `0.63`     | Opacity of the background of the overlays (playback panel and its menus, pressed keys, voice indicator), from 0 (transparent) to 1 (opaque).           |
+| `csdm_overlay_background_opacity`       | `0.63`     | Opacity of the background of the overlays (playback panel and its menus, pressed keys, speed, voice indicator), from 0 (transparent) to 1 (opaque).    |
 | `csdm_overlay_tooltips`                 | `1`        | Explains the controls of the overlays with tooltips, 0 to hide them, 1 to show them. The timelines keep theirs.                                        |
 
 The convars and the positions of the panels are saved in the file `game/csgo/cfg/csdm_settings.json` of the CS2
